@@ -410,6 +410,9 @@
         { "name": "getSubTypesStatic" }
       ],
       "allPublicFields": true
+    },
+    {
+      "type": "java.lang.AutoCloseable"
     }
   ],
   "resources": [
