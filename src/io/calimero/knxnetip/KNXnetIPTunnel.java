@@ -147,9 +147,8 @@ public class KNXnetIPTunnel extends ClientConnection
 	/**
 	 * Creates a new KNXnet/IP tunneling connection to a remote server.
 	 * <p>
-	 * Establishing a raw tunneling layer (
-	 * {@link io.calimero.knxnetip.KNXnetIPTunnel.TunnelingLayer#RawLayer}) is not
-	 * supported yet.<br>
+	 * Establishing a raw tunneling layer ({@link io.calimero.knxnetip.KNXnetIPTunnel.TunnelingLayer#RawLayer}) is not
+	 * supported yet.
 	 *
 	 * @param knxLayer KNX tunneling layer (e.g. {@link TunnelingLayer#LinkLayer})
 	 * @param localEP specifies the local endpoint with the socket address to be used by the tunnel

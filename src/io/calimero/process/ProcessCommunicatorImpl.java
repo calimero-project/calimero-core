@@ -130,14 +130,11 @@ public class ProcessCommunicatorImpl implements ProcessCommunicator
 		{
 			final ProcessEvent e = new ProcessEvent(ProcessCommunicatorImpl.this, f.getSource(),
 					(GroupAddress) f.getDestination(), svc, asdu, optimized);
-			final Consumer<? super ProcessListener> c;
-			if (svc == GROUP_READ)
-				c = l -> l.groupReadRequest(e);
-			else if (svc == GROUP_RESPONSE)
-				c = l -> l.groupReadResponse(e);
-			else
-				c = l -> l.groupWrite(e);
-			listeners.fire(c);
+			listeners.fire(switch (svc) {
+				case GROUP_READ ->     l -> l.groupReadRequest(e);
+				case GROUP_RESPONSE -> l -> l.groupReadResponse(e);
+				default ->             l -> l.groupWrite(e);
+			});
 		}
 
 		@Override

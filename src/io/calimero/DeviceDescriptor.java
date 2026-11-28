@@ -143,7 +143,7 @@ public interface DeviceDescriptor
 		/** */
 		TYPE_17B0(0x17B0, "System B"),
 		/** */
-		TYPE_1900(0x1900, "Media Coupler PL-TP"),
+		TYPE_1900(0x1900, "TP1/PL Media Coupler"),
 		/** */
 		TYPE_2010(0x2010, "Bidirectional devices"),
 		/** */

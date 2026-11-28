@@ -377,7 +377,7 @@ public class KNXNetworkLinkIP extends AbstractLink<KNXnetIPConnection>
 				public void featureResponse(final TunnelingFeature feature) {
 					if (valid(feature)) {
 						if (feature.featureId() == InterfaceFeature.MaxApduLength)
-							getKNXMedium().setMaxApduLength(unsigned(feature.featureValue().get()));
+							getKNXMedium().setMaxApduLength(unsigned(feature.featureValue().orElseThrow()));
 						if (feature.featureId() == InterfaceFeature.IndividualAddress)
 							setTunnelingAddress(feature);
 					}
@@ -389,7 +389,7 @@ public class KNXNetworkLinkIP extends AbstractLink<KNXnetIPConnection>
 					if (!valid(feature))
 						return;
 					if (feature.featureId() == InterfaceFeature.ConnectionStatus) {
-						final var connected = feature.featureValue().get()[0] == 1;
+						final var connected = feature.featureValue().orElseThrow()[0] == 1;
 						if (connected)
 							logger.log(INFO, "subnet connected");
 						else
@@ -411,7 +411,7 @@ public class KNXNetworkLinkIP extends AbstractLink<KNXnetIPConnection>
 				public void frameReceived(final FrameEvent e) {}
 
 				private void setTunnelingAddress(final TunnelingFeature feature) {
-					getKNXMedium().setDeviceAddress(new IndividualAddress(feature.featureValue().get()));
+					getKNXMedium().setDeviceAddress(new IndividualAddress(feature.featureValue().orElseThrow()));
 				}
 			});
 			try {
