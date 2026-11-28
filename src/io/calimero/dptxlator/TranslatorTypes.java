@@ -224,37 +224,6 @@ public final class TranslatorTypes
 		}
 
 		/**
-		 * @deprecated Creates a new instance of the translator for the given datapoint type ID.
-		 *
-		 * @param dptId datapoint type ID for selecting a particular kind of value translation; if the datapoint type ID
-		 *        is not part of the translator of this main type, a {@link KNXFormatException} is thrown
-		 * @return the new {@link DPTXlator} instance
-		 * @throws KNXFormatException to forward all target exceptions thrown in the constructor of the translator
-		 * @throws KNXException thrown on translator class creation errors (e.g. security / access problems)
-		 */
-		@Deprecated(forRemoval = true)
-		public DPTXlator createTranslator(final String dptId) throws KNXException
-		{
-			try {
-				return translator.getConstructor(String.class).newInstance(dptId);
-			}
-			catch (final InvocationTargetException e) {
-				// try to forward encapsulated target exception
-				if (e.getTargetException() instanceof KNXFormatException)
-					throw (KNXFormatException) e.getTargetException();
-				// throw generic message
-				throw new KNXFormatException("failed to init translator", dptId);
-			}
-			catch (final NoSuchMethodException e) {
-				throw new KnxRuntimeException("interface specification error, no public constructor(String dptId)");
-			}
-			catch (final Exception e) {
-				// for SecurityException, InstantiationException, IllegalAccessException
-				throw new KNXException("failed to create translator", e);
-			}
-		}
-
-		/**
 		 * Creates a new instance of the translator for the given datapoint type ID.
 		 *
 		 * @param dptId datapoint type ID for selecting a particular kind of value translation; if the datapoint type ID
@@ -453,11 +422,10 @@ public final class TranslatorTypes
 		for (final MainType type : map.values()) {
 			try {
 				final String dptId = type.getSubTypes().keySet().iterator().next();
-				final int size = type.createTranslator(dptId).getTypeSize();
+				final int size = type.createTranslator(DptId.from(dptId)).getTypeSize();
 				if (size == typeSize)
 					l.add(type);
-			} catch (final KNXException e) {
-			}
+			} catch (final KNXException ignored) {}
 		}
 		return l;
 	}
@@ -484,7 +452,7 @@ public final class TranslatorTypes
 		for (final MainType type : map.values()) {
 			try {
 				final String dptId = type.getSubTypes().keySet().iterator().next();
-				final int bits = type.createTranslator(dptId).getTypeSize() * 8;
+				final int bits = type.createTranslator(DptId.from(dptId)).getTypeSize() * 8;
 				if (bits == size)
 					l.add(type);
 			}
@@ -565,7 +533,7 @@ public final class TranslatorTypes
 	 * @param dptId datapoint type ID for selecting a particular kind of value translation
 	 * @return the new {@link DPTXlator} object
 	 * @throws KNXException on main type not found or creation failed (refer to
-	 *         {@link MainType#createTranslator(String)})
+	 *         {@link MainType#createTranslator(DptId)})
 	 */
 	public static DPTXlator createTranslator(final int mainNumber, final String dptId) throws KNXException
 	{
@@ -579,7 +547,7 @@ public final class TranslatorTypes
 			throw new KNXException("no DPT translator available for main number " + main + " (ID " + dptId + ")");
 
 		final String id = dptId != null && !dptId.isEmpty() ? dptId : type.getSubTypes().keySet().iterator().next();
-		return type.createTranslator(id);
+		return type.createTranslator(DptId.from(id));
 	}
 
 	/**
@@ -591,7 +559,7 @@ public final class TranslatorTypes
 	 * @param data (optional) KNX datapoint data to set in the created translator for translation
 	 * @return the new {@link DPTXlator} object
 	 * @throws KNXException if no matching DPT translator is available or creation failed (see
-	 *         {@link MainType#createTranslator(String)})
+	 *         {@link MainType#createTranslator(DptId)})
 	 */
 	public static DPTXlator createTranslator(final int mainNumber, final int subNumber, final byte... data)
 		throws KNXException
@@ -601,9 +569,9 @@ public final class TranslatorTypes
 			throw new KNXException("no DPT translator available for main number " + mainNumber);
 
 		final boolean withSub = subNumber != 0;
-		final String id = withSub ? new DptId(mainNumber, subNumber).toString()
-				: type.getSubTypes().keySet().iterator().next();
-		final DPTXlator t = type.createTranslator(id);
+		final var dptId = withSub ? new DptId(mainNumber, subNumber)
+				: DptId.from(type.getSubTypes().keySet().iterator().next());
+		final DPTXlator t = type.createTranslator(dptId);
 		t.setAppendUnit(withSub);
 		if (data.length > 0)
 			t.setData(data);
@@ -652,7 +620,7 @@ public final class TranslatorTypes
 	 * @param data (optional) KNX datapoint data to set in the created translator for translation
 	 * @return the new {@link DPTXlator} object
 	 * @throws KNXException if no matching DPT translator is available or creation failed (see
-	 *         {@link MainType#createTranslator(String)})
+	 *         {@link MainType#createTranslator(DptId)})
 	 */
 	public static DPTXlator createTranslator(final String dptId, final byte... data)
 		throws KNXException, KNXIllegalArgumentException
