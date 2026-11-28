@@ -540,15 +540,6 @@ public interface ManagementClient extends AutoCloseable
 			KNXRemoteException, KNXDisconnectException, KNXLinkClosedException, InterruptedException;
 
 	/**
-	 * @deprecated Use {@link #restart(Destination, EraseCode, int)}
-	 */
-	@Deprecated(forRemoval = true)
-	default int restart(final Destination dst, final int eraseCode, final int channel) throws KNXTimeoutException,
-			KNXRemoteException, KNXDisconnectException, KNXLinkClosedException, InterruptedException {
-		return (int) restart(dst, EraseCode.of(eraseCode), channel).toSeconds();
-	}
-
-	/**
 	 * Reads the value of a property of an interface object of a communication partner.
 	 * <p>
 	 * This service uses point-to-point connectionless or connection-oriented
