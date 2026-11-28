@@ -2,10 +2,10 @@
 <!-- Calimero 3 KNX property definitions -->
 <propertyDefinitions>
     <object type="global">
-        <property pid="1" pidName="PID_OBJECT_TYPE" name="Interface Object Type" pdt="4" dpt="7.010" rw="R" writeEnabled="0" accessPolicy="155/155">
+        <property pid="1" pidName="PID_OBJECT_TYPE" name="Interface Object Type" pdt="4" dpt="7.010" rw="R" writeEnabled="0" accessPolicy="3FF/0CC">
             <usage>Object type of the interface object</usage>
         </property>
-        <property pid="2" pidName="PID_OBJECT_NAME" name="Interface Object Name" pdt="2" rw="R(/W)" writeEnabled="0/1" accessPolicy="155/155">
+        <property pid="2" pidName="PID_OBJECT_NAME" name="Interface Object Name" pdt="2" rw="R(/W)" writeEnabled="0/1" accessPolicy="3FF/0CC">
             <usage>Name of the Interface Object</usage>
         </property>
         <property pid="3" pidName="PID_SEMAPHOR" name="Semaphor" pdt="-" rw="" writeEnabled="">
@@ -23,25 +23,25 @@
         <property pid="7" pidName="PID_TABLE_REFERENCE" name="Table Reference" pdt="9" rw="R" writeEnabled="">
             <usage></usage>
         </property>
-        <property pid="8" pidName="PID_SERVICE_CONTROL" name="Service Control" pdt="4" rw="R(/W)" writeEnabled="0/1">
+        <property pid="8" pidName="PID_SERVICE_CONTROL" name="Service Control" pdt="4" rw="R(/W)" writeEnabled="0/1" accessPolicy="3FF/0CC">
             <usage>Service Control, Permanent Control field for the Device</usage>
         </property>
-        <property pid="9" pidName="PID_FIRMWARE_REVISION" name="Firmware Revision" pdt="2" rw="R" writeEnabled="0">
+        <property pid="9" pidName="PID_FIRMWARE_REVISION" name="Firmware Revision" pdt="2" rw="R" writeEnabled="0" accessPolicy="3FF/0CC">
             <usage>Revision number of the Firmware</usage>
         </property>
-        <property pid="10" pidName="PID_SERVICES_SUPPORTED" name="" pdt="-" rw="" writeEnabled="">
+        <property pid="10" pidName="PID_SERVICES_SUPPORTED" name="Supported Services" pdt="-" rw="" writeEnabled="" accessPolicy="3FF/0CC">
             <usage>Supported Services</usage>
         </property>
-        <property pid="11" pidName="PID_SERIAL_NUMBER" name="KNX Serial Number" pdt="22" rw="R" writeEnabled="0">
+        <property pid="11" pidName="PID_SERIAL_NUMBER" name="KNX Serial Number" pdt="22" rw="R" writeEnabled="0" accessPolicy="3FF/0CC">
             <usage>KNX Serial Number of the device</usage>
         </property>
-        <property pid="12" pidName="PID_MANUFACTURER_ID" name="Manufacturer Identifier" pdt="4" rw="R" writeEnabled="0">
+        <property pid="12" pidName="PID_MANUFACTURER_ID" name="Manufacturer Identifier" pdt="4" rw="R" writeEnabled="0" accessPolicy="3FF/0CC">
             <usage>Manufacturer code</usage>
         </property>
-        <property pid="13" pidName="PID_PROGRAM_VERSION" name="Application Version" pdt="21" rw="R(/W)" writeEnabled="1">
+        <property pid="13" pidName="PID_PROGRAM_VERSION" name="Application Version" pdt="21" rw="R(/W)" writeEnabled="1" accessPolicy="3FF/0CC">
             <usage>Version of the Application Program</usage>
         </property>
-        <property pid="14" pidName="PID_DEVICE_CONTROL" name="Device Control" pdt="51" dpt="21.002" rw="R/W" writeEnabled="1">
+        <property pid="14" pidName="PID_DEVICE_CONTROL" name="Device Control" pdt="51" dpt="21.002" rw="R/W" writeEnabled="1" accessPolicy="3FF/0CC">
             <usage>Device Control, Temporary Control field for the Device</usage>
         </property>
         <property pid="15" pidName="PID_ORDER_INFO" name="Order Info" pdt="26" rw="R" writeEnabled="0">
@@ -142,13 +142,13 @@
         <property pid="66" pidName="PID_OBJECTADDRESS" name="Object Address" pdt="62" rw="R/W" writeEnabled="0/1">
             <usage>read group object addresses</usage>
         </property>
-        <property pid="67" pidName="PID_PSU_TYPE" name="PSU Type" pdt="4" dpt="7.012" rw="R" writeEnabled="0">
+        <property pid="67" pidName="PID_PSU_TYPE" name="PSU Type" pdt="4" dpt="7.012" rw="R" writeEnabled="0" accessPolicy="3FF/0CC">
             <usage>nominal current of device providing distributed power supply, device information; real data</usage>
         </property>
-        <property pid="68" pidName="PID_PSU_STATUS" name="PSU Status" pdt="50" dpt="1.001" rw="R" writeEnabled="0">
+        <property pid="68" pidName="PID_PSU_STATUS" name="PSU Status" pdt="50" dpt="1.001" rw="R" writeEnabled="0" accessPolicy="3FF/0CC">
             <usage>status of DPSU in device, device information; real data</usage>
         </property>
-        <property pid="69" pidName="PID_PSU_ENABLE" name="PSU Enable" pdt="53" dpt="20.008" rw="R/W" writeEnabled="0/1">
+        <property pid="69" pidName="PID_PSU_ENABLE" name="PSU Enable" pdt="53" dpt="20.008" rw="R/W" writeEnabled="0/1" accessPolicy="3FF/0CC">
             <usage>control over DPSU functionality in the device, device information: real data</usage>
         </property>
         <property pid="70" pidName="PID_DOMAIN_ADDRESS" name="Domain Address" pdt="4" rw="R/W" writeEnabled="0/1" accessPolicy="3FF/00C">
@@ -348,9 +348,10 @@
         <property pid="57" pidName="PID_COUPL_SERV_CONTROL" name="Coupler Services Control" pdt="51" rw="3/0" writeEnabled="0">
             <usage>Control of mechanisms for inconsistencies and Subnetwork Address mechanisms</usage>
         </property>
-        <property pid="58" pidName="PID_MAX_APDU_LENGTH" name="Max. APDU-Length" pdt="4" rw="R" writeEnabled="0" accessPolicy="3FF/1FF">
-            <usage>Max. APDU-Length</usage>
+        <property pid="58" pidName="PID_MAX_APDU_LENGTH_ROUTING" name="Max. APDU-Length Routing" pdt="4" rw="R" writeEnabled="0" accessPolicy="3FF/1FF">
+            <usage>Max. APDU-Length Routing</usage>
         </property>
+		<property pid="59" pidName="PID_COUPLER_TYPE" name="Coupler Type" pdt="53" rw="2/2" writeEnabled="1" accessPolicy="3FF/0CC"/>
         <property pid="61" pidName="PID_HOP_COUNT" name="Hop Count" pdt="4" rw="3/2" writeEnabled="1">
             <usage>Default hop count that the coupler shall use if it forwards a frame</usage>
         </property>
@@ -360,6 +361,9 @@
         <property pid="67" pidName="PID_FILTER_TABLE_USE" name="Filter Table Use" pdt="0x32" rw="3/2" writeEnabled="1">
             <usage>Indicate whether the filter table shall be used or not</usage>
         </property>
+		<property pid="68" pidName="PID_DA_FILTER_TABLE" name="Device Address Filter Table" pdt="51" rw="3/2" writeEnabled="1" accessPolicy="3FF/00C"/>
+		<property pid="69" pidName="PID_TEMP_DA_FILTER_CONTROL" name="Temporary Device Address Filter Control" pdt="62" rw="3/2" writeEnabled="1" accessPolicy="3FF/00C"/>
+		<property pid="79" pidName="PID_RF_MULTI_UNICAST_CONTROL" name="RF Multi Unicast Communication Control" pdt="62" rw="2/2" writeEnabled="1" accessPolicy="3FF/0CC"/>
         <property pid="80" pidName="PID_PTP_CONFIG" name="Point-to-point Routing Configuration" pdt="0x33" rw="2/2" writeEnabled="1" accessPolicy="3FF/00C">
             <usage>Controls routing of p2p messages to be sent on the corresponding medium interface</usage>
         </property>
@@ -375,7 +379,9 @@
         <property pid="84" pidName="PID_BC_ROUTING_TEMP" name="Temporary Broadcast Routing" pdt="0x3E" rw="3/2" writeEnabled="1" accessPolicy="3FF/0CC">
             <usage>Temporary broadcast routing</usage>
         </property>
-        <property pid="120" pidName="PID_IP_SBC_CONTROL" name="IP System Broadcast Routing" pdt="0x3E" rw="2/2" writeEnabled="1" accessPolicy="3FF/00C">
+		<property pid="112" pidName="PID_RF_SBC_CONTROL" name="RF System Broadcast Routing Control" pdt="62" rw="3/2" writeEnabled="1" accessPolicy="3FF/0CC"/>
+		<property pid="114" pidName="PID_RF_MULTI_BROADCAST_CONTROL" name="RF Multi Broadcast Communication Control" pdt="62" rw="2/2" writeEnabled="1" accessPolicy="3FF/0CC"/>
+        <property pid="120" pidName="PID_IP_SBC_CONTROL" name="IP System Broadcast Routing Control" pdt="0x3E" rw="2/2" writeEnabled="1" accessPolicy="3FF/00C">
             <usage>Enable and disable the IP System Broadcast Routing Mode</usage>
         </property>
 		<!-- Enertex-specific -->
@@ -620,7 +626,7 @@
         </property>
     </object>
     <object type="17">
-        <property pid="51" pidName="PID_SECURITY_MODE" name="Security Mode" pdt="62" rw="2/2" writeEnabled="1" accessPolicy="1DD/1DD">
+        <property pid="51" pidName="PID_SECURITY_MODE" name="Security Mode" pdt="62" rw="2/2" writeEnabled="1" accessPolicy="15F/04C">
             <usage>Enable and disable the Security Mode</usage>
         </property>
         <property pid="52" pidName="PID_P2P_KEY_TABLE" name="Point-to-point Key Table" pdt="36" rw="2/2" writeEnabled="1" accessPolicy="00C/00C">
@@ -633,13 +639,13 @@
             accessPolicy="00C/00C">
             <usage>IAs and last valid sequence numbers of communication partners with secure links</usage>
         </property>
-        <property pid="55" pidName="PID_SECURITY_FAILURES_LOG" name="Security Failures Log" pdt="62" rw="3/2" writeEnabled="1" accessPolicy="15D/15D">
+        <property pid="55" pidName="PID_SECURITY_FAILURES_LOG" name="Security Failures Log" pdt="62" rw="3/2" writeEnabled="1" accessPolicy="1FF/0CC">
             <usage>Provides security failure information</usage>
         </property>
         <property pid="56" pidName="PID_TOOL_KEY" name="Tool Key" pdt="32" rw="x/2" writeEnabled="1" accessPolicy="008/008">
             <usage>Stores the security information for the central MaC in S-Mode and Ctrl-Mode</usage>
         </property>
-        <property pid="57" pidName="PID_SECURITY_REPORT" name="Security Report" pdt="51" dpt="21.1002" rw="3/2" writeEnabled="1" accessPolicy="15D/15D">
+        <property pid="57" pidName="PID_SECURITY_REPORT" name="Security Report" pdt="51" dpt="21.1002" rw="3/2" writeEnabled="1" accessPolicy="1FF/0CC">
             <usage>KNX Data Security-related status and diagnostic information</usage>
         </property>
         <property pid="58" pidName="PID_SECURITY_REPORT_CONTROL" name="Security Report Control" pdt="50" dpt="1.003" rw="2/2" writeEnabled="1"
@@ -715,13 +721,13 @@
         <property pid="74" pidName="PID_FAST_ACK_ACTIVATE" name="Fast ack activate" pdt="0x32" rw="" writeEnabled="1">
             <usage>Activate or deactivate fast ack in reception</usage>
         </property>
-        <property pid="76" pidName="PID_GRP_TX_MULTI_INFO_TABLE" name="Group Tx Multi information table" pdt="0x1B" rw="2/2" writeEnabled="1" accessPolicy="3FF/05C">
+        <property pid="76" pidName="PID_GRP_TX_MULTI_INFO_TABLE" name="Group Tx Multi information table" pdt="0x1B" rw="2/2" writeEnabled="1" accessPolicy="3FF/0CC">
             <usage>Contains the RF Multi information that the MaS shall use for sending group objects using RF Multi communication (A_GroupValue_Write service in transmission)</usage>
         </property>
-        <property pid="77" pidName="PID_GRP_RX_MULTI_INFO_TABLE" name="Group Rx Multi information table" pdt="0x13" rw="2/2" writeEnabled="1" accessPolicy="3FF/05C">
+        <property pid="77" pidName="PID_GRP_RX_MULTI_INFO_TABLE" name="Group Rx Multi information table" pdt="0x13" rw="2/2" writeEnabled="1" accessPolicy="3FF/0CC">
             <usage>Contains the RF Multi information that the MaS shall use for receiving group object values using RF Multi communication (A_GroupValue_Write service in reception or A_GroupValue_Read in transmission)</usage>
         </property>
-        <property pid="78" pidName="PID_RF_MULTI_MEDIA_COUPLER_TYPE" name="RF Multi media coupler type" pdt="0x11" rw="2/2" writeEnabled="1" accessPolicy="3FF/00C">
+        <property pid="78" pidName="PID_RF_MULTI_MEDIA_COUPLER_TYPE" name="RF Multi media coupler type" pdt="0x11" rw="2/2" writeEnabled="1" accessPolicy="3FF/0CC">
             <usage>Contains the current type of RF Multi media coupler</usage>
         </property>
         <property pid="79" pidName="PID_RF_MULTI_UNICAST_CONTROL" name="RF Multi unicast communication control" pdt="0x3E" rw="2/2" writeEnabled="1" accessPolicy="3FF/00C">
@@ -733,10 +739,10 @@
         <property pid="81" pidName="PID_RF_SMART_RETRANSMITTER" name="RF smart retransmitter" pdt="0x1B" rw="2/2" writeEnabled="1" accessPolicy="3FF/0FC">
             <usage>Configures the behaviour of the retransmitter using rules that use range of IA, GA, RF link quality, and an associated action</usage>
         </property>
-        <property pid="82" pidName="PID_GRP_TP_RF_MULTICAST_TABLE" name="Group TP1 RF multicast table" pdt="0x1B" rw="2/2" writeEnabled="1" accessPolicy="3FF/05C">
+        <property pid="82" pidName="PID_GRP_TP_RF_MULTICAST_TABLE" name="Group TP1 RF multicast table" pdt="0x1B" rw="2/2" writeEnabled="1" accessPolicy="3FF/0CC">
             <usage>Contains the RF Multi/Ready information that the MaS shall use for sending group objects from TP to RF using RF Multi communication</usage>
         </property>
-        <property pid="83" pidName="PID_GRP_RF_TP_MULTICAST_TABLE" name="Group RF TP multicast table" pdt="0x13" rw="2/2" writeEnabled="1" accessPolicy="3FF/05C">
+        <property pid="83" pidName="PID_GRP_RF_TP_MULTICAST_TABLE" name="Group RF TP multicast table" pdt="0x13" rw="2/2" writeEnabled="1" accessPolicy="3FF/0CC">
             <usage>Contains the RF Multi information (use of fast ack) that the MaS shall use when receiving group objects from RF using RF Multi communication</usage>
         </property>
         <property pid="84" pidName="PID_RF_MULTI_FAST_SLOW_COMM" name="RF Multi fast/slow communication" pdt="0x3E" rw="2/2" writeEnabled="1" accessPolicy="3FF/05C">
@@ -748,9 +754,11 @@
         <property pid="86" pidName="PID_RF_MULTI_SLOW_EXTENDER_IA" name="RF Multi slow extender individual address" pdt="0x04" rw="2/2" writeEnabled="1" accessPolicy="3FF/05C">
             <usage>Contains the individual address of the slow extender</usage>
         </property>
-       <property pid="87" pidName="PID_GRP_MULTICAST_TABLE" name="Group multicast table" pdt="0x3E" rw="2/2" writeEnabled="1" accessPolicy="15D/15D">
+        <property pid="87" pidName="PID_GRP_MULTICAST_TABLE" name="Group multicast table" pdt="0x3E" rw="2/2" writeEnabled="1" accessPolicy="3FF/1FF">
             <usage>Group multicast table</usage>
-       </property>
+        </property>
+		<property pid="88" pidName="PID_RF_MULTI_RX_READY" name="" pdt="50" rw="2/2" writeEnabled="1" accessPolicy="3FF/1FF"/>
+		<property pid="89" pidName="PID_LAST_TRANSMISSION_MODE" name="Last Transmission Mode" pdt="53" rw="2/x" writeEnabled="0" accessPolicy="3FF/3FF"/>
     </object>
     <!-- Enertex-specific -->
     <object type="50001" name="Enertex device">
