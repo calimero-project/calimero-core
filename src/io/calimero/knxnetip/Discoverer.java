@@ -132,12 +132,6 @@ public class Discoverer
 	public static final String LOG_SERVICE = "io.calimero.knxnetip.Discoverer";
 
 	/**
-	 * Multicast IP address used for discovery, multicast group is {@value}.
-	 */
-	@Deprecated(forRemoval = true)
-	public static final String SEARCH_MULTICAST = "224.0.23.12";
-
-	/**
 	 * Port number used for discovery, port is {@value}.
 	 */
 	public static final int SEARCH_PORT = KNXnetIPConnection.DEFAULT_PORT;
