@@ -1555,7 +1555,7 @@ public class ManagementClientImpl implements ManagementClient
 				}
 				catch (KNXRemoteException | KNXTimeoutException | KNXDisconnectException ignore) {}
 				try {
-					final var __ = readPropertyDescription(dst, 0, PID.DEVICE_CONTROL, 0);
+					readPropertyDescription(dst, 0, PID.DEVICE_CONTROL, 0);
 					final byte[] ctrl = readProperty(dst, 0, PID.DEVICE_CONTROL, 1, 1);
 					ctrl[0] |= 1 << 2;
 					writeProperty(dst, 0, PID.DEVICE_CONTROL, 1, 1, ctrl);

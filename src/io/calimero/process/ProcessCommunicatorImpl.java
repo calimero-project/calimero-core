@@ -49,7 +49,6 @@ import java.util.HexFormat;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.atomic.AtomicInteger;
-import java.util.function.Consumer;
 
 import io.calimero.CloseEvent;
 import io.calimero.DataUnitBuilder;
