@@ -1522,7 +1522,7 @@ public class ManagementClientImpl implements ManagementClient
 				logger.log(DEBUG, "reading {0} property 0|89 (Device Object | Features Supported): expected 10 bytes, "
 								+ "received {1} - ignore ", dst.getAddress(), value.length);
 			else {
-				final int mask = unsigned(value); // only bits 0 - 16 are used, so that's fine
+				final int mask = (value[2] & 0xff) << 16 | (value[1] & 0xff) << 8 | (value[0] & 0xff);
 				for (final var v : SupportedServiceGroup.values())
 					if ((mask & (1 << v.ordinal())) != 0)
 						supported.add(v);
@@ -1531,7 +1531,7 @@ public class ManagementClientImpl implements ManagementClient
 		catch (KNXRemoteException | KNXTimeoutException | KNXDisconnectException e) {
 			// property doesn't exist, or we couldn't access it
 			final boolean altDiscovery = true;
-			final String alt = altDiscovery ? " - try alternative feature/service discovery" : "";
+			final String alt = altDiscovery ? " - attempt alternative feature/service discovery" : "";
 			logger.log(TRACE, "could not read {0} property 0|89 (Device Object | Features Supported): {1}{2}",
 					dst.getAddress(), e.getMessage(), alt);
 
@@ -1555,7 +1555,10 @@ public class ManagementClientImpl implements ManagementClient
 				}
 				catch (KNXRemoteException | KNXTimeoutException | KNXDisconnectException ignore) {}
 				try {
-					writeProperty(dst, 0, PID.SERVICE_CONTROL, 1, 1, new byte[] {0, 1 << 3});
+					final var __ = readPropertyDescription(dst, 0, PID.DEVICE_CONTROL, 0);
+					final byte[] ctrl = readProperty(dst, 0, PID.DEVICE_CONTROL, 1, 1);
+					ctrl[0] |= 1 << 2;
+					writeProperty(dst, 0, PID.DEVICE_CONTROL, 1, 1, ctrl);
 					supported.add(SupportedServiceGroup.VerifyMode);
 				}
 				catch (KNXRemoteException | KNXTimeoutException | KNXDisconnectException ignore) {}
