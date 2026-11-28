@@ -173,24 +173,6 @@ public class Discoverer
 	// ??? extract interface to allow other implementations and hide ctor
 	public record Result<T>(T response, NetworkInterface networkInterface, InetSocketAddress localEndpoint,
 	                        InetSocketAddress remoteEndpoint) {
-		/**
-		 * @deprecated Use {@link #response()}
-		 */
-		@Deprecated(forRemoval = true)
-		public T getResponse()
-		{
-			return response;
-		}
-
-		/**
-		 * @deprecated Use {@link #networkInterface()}
-		 */
-		@Deprecated(forRemoval = true)
-		public NetworkInterface getNetworkInterface()
-		{
-			return networkInterface;
-		}
-
 		@Override
 		public String toString() {
 			return hostPort(localEndpoint) + " (" + networkInterface.getName() + ") <- " + response;
