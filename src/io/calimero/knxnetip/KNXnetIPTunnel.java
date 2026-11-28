@@ -138,6 +138,11 @@ public class KNXnetIPTunnel extends ClientConnection
 		return new KNXnetIPTunnel(knxLayer, connection, tunnelingAddress);
 	}
 
+	public static KNXnetIPTunnel newUdpTunnel(final TunnelingLayer knxLayer, final InetSocketAddress localEp,
+			final InetSocketAddress serverCtrlEp, final boolean useNat, final IndividualAddress tunnelingAddress)
+			throws KNXException, InterruptedException {
+		return new KNXnetIPTunnel(knxLayer, localEp, serverCtrlEp, useNat, tunnelingAddress);
+	}
 
 	/**
 	 * Creates a new KNXnet/IP tunneling connection to a remote server.

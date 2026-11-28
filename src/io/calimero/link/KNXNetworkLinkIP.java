@@ -346,7 +346,7 @@ public class KNXNetworkLinkIP extends AbstractLink<KNXnetIPConnection>
 	protected KNXNetworkLinkIP(final int serviceMode, final InetSocketAddress localEP, final InetSocketAddress remoteEP,
 		final boolean useNAT, final KNXMediumSettings settings) throws KNXException, InterruptedException
 	{
-		this(serviceMode, newConnection(serviceMode, localEP, remoteEP, useNAT), settings);
+		this(serviceMode, newConnection(serviceMode, localEP, remoteEP, useNAT, settings.getDeviceAddress()), settings);
 		if (serviceMode == TunnelingV1)
 			configureWithServerSettings(localEP, remoteEP, useNAT);
 	}
@@ -586,9 +586,11 @@ public class KNXNetworkLinkIP extends AbstractLink<KNXnetIPConnection>
 	}
 
 	private static KNXnetIPConnection newConnection(final int serviceMode, final InetSocketAddress localEP,
-			final InetSocketAddress remoteEP, final boolean useNAT) throws KNXException, InterruptedException {
+			final InetSocketAddress remoteEP, final boolean useNAT, final IndividualAddress tunnelingAddress)
+			throws KNXException, InterruptedException {
 		return switch (serviceMode) {
-			case TunnelingV1, TunnelingV2 -> new KNXnetIPTunnel(LinkLayer, localEndpoint(localEP), remoteEP, useNAT);
+			case TunnelingV1, TunnelingV2 -> KNXnetIPTunnel.newUdpTunnel(LinkLayer, localEndpoint(localEP), remoteEP,
+					useNAT, tunnelingAddress);
 			case ROUTING -> new KNXnetIPRouting(mcastNetif(localEP), mcastGroup(remoteEP));
 			default -> throw new KNXIllegalArgumentException("unknown service mode " + serviceMode);
 		};
