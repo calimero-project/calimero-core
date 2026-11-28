@@ -1,6 +1,6 @@
 /*
     Calimero 3 - A library for KNX network access
-    Copyright (c) 2015, 2024 B. Malinowsky
+    Copyright (c) 2015, 2026 B. Malinowsky
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -164,6 +164,10 @@ public interface DeviceDescriptor
 		TYPE_5705(0x5705, "System 7"), // limited to 255 group objects
 		/** */
 		TYPE_57B0(0x57B0, "System B IP"),
+		/** */
+		TYPE_6800(0x6800, "IoT Point API"),
+		/** */
+		TYPE_6900(0x6900, "IP/IoT Router"),
 
 		Invalid(0xFFFF, "Invalid");
 
@@ -245,6 +249,7 @@ public interface DeviceDescriptor
 				case 3 -> throw new KNXIllegalArgumentException("TP0 medium not supported any longer");
 				case 4 -> throw new KNXIllegalArgumentException("PL132 medium not supported any longer");
 				case 5 -> new KnxIPSettings(KNXMediumSettings.BackboneRouter);
+				case 6 -> new KnxIPSettings(KNXMediumSettings.BackboneRouter);
 				default -> throw new KNXIllegalArgumentException("unknown KNX medium type " + type);
 			};
 		}
