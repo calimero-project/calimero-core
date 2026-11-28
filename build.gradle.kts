@@ -148,8 +148,8 @@ graalvmNative {
 			buildArgs.addAll(
 				listOf(
 					"--initialize-at-build-time",
-					"--no-fallback",
 					"--exact-reachability-metadata",
+					"--future-defaults=all",
 					"-H:+ReportExceptionStackTraces",
 				)
 			)
