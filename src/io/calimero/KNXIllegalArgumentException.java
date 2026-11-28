@@ -97,15 +97,6 @@ public class KNXIllegalArgumentException extends KnxRuntimeException
 		return arg.map(arg -> super.getMessage() + " '" + arg + "'" ).orElse(super.getMessage());
 	}
 
-	/**
-	 * @deprecated Use {@link #argument()}
-	 */
-	@Deprecated(forRemoval = true)
-	public final String getArgument()
-	{
-		return arg.map(String::valueOf).orElse(null);
-	}
-
 	/** {@return the argument which caused the exception, or an empty {@link Optional} if no argument was set} */
 	public final Optional<Object> argument() { return arg; }
 }
