@@ -1,6 +1,6 @@
 /*
     Calimero 3 - A library for KNX network access
-    Copyright (c) 2006, 2025 B. Malinowsky
+    Copyright (c) 2006, 2026 B. Malinowsky
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -36,10 +36,13 @@
 
 package io.calimero;
 
+import java.util.HexFormat;
 import java.util.Optional;
 
 import io.calimero.cemi.CEMI;
 import io.calimero.cemi.CEMIFactory;
+import io.calimero.link.KNXNetworkLink;
+import io.calimero.link.KNXNetworkMonitor;
 import io.calimero.secure.SecurityControl;
 
 /**
@@ -146,4 +149,20 @@ public class FrameEvent
 	public final Optional<SecurityControl> security() { return Optional.ofNullable(securityCtrl); }
 
 	public Object getSource() { return source; }
+
+	@Override
+	public String toString() {
+		final String srcName = switch (source) {
+			case Connection<?> conn -> conn.name();
+			case KNXNetworkLink lnk -> lnk.getName();
+			case KNXNetworkMonitor mon -> mon.getName();
+			case null -> "";
+			default -> source.getClass().getName() + " - " + source;
+		};
+		final String srcFormatted = srcName.isEmpty() ? "" : ", source " + srcName;
+		return "event %d%s: %s%s%s".formatted(id, srcFormatted,
+				securityCtrl != null ? securityCtrl + " " : "",
+				systemBroadcast ? "sys-bcast " : "",
+				c != null ? c : HexFormat.of().formatHex(b));
+	}
 }
