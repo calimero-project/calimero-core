@@ -465,7 +465,7 @@ public abstract class ConnectionBase implements KNXnetIPConnection
 	protected void close(final int initiator, final String reason, final Level level, final Throwable t)
 	{
 		synchronized (this) {
-			if (closing > 0)
+			if (closing > 0 || state == CLOSED)
 				return;
 			closing = 1;
 		}
