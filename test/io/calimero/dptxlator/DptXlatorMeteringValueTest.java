@@ -1,6 +1,6 @@
 /*
     Calimero 3 - A library for KNX network access
-    Copyright (c) 2017, 2023 B. Malinowsky
+    Copyright (c) 2017, 2026 B. Malinowsky
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -116,7 +116,7 @@ class DptXlatorMeteringValueTest
 	{
 		// coding 'mass' kg with nnn = 2, i.e., exponent = 2 - 3 = 1
 		t.setData(new byte[] { 0, 1, 0, 0, 0b00011010, 0b00011111 });
-		assertEquals("alarm un ack, in alarm, overridden, " + fault + ", " + outOfService + ", 6553.6 kg", t.getValue());
+		assertEquals("alarm unack, in alarm, overridden, " + fault + ", " + outOfService + ", 6553.6 kg", t.getValue());
 	}
 
 	@Test
@@ -259,7 +259,7 @@ class DptXlatorMeteringValueTest
 
 		final byte[] allset = { (byte) 0xff, (byte) 0xff, (byte) 0xff, (byte) 0xff, 0, 31 };
 		t.setData(allset);
-		assertEquals("alarm un ack, in alarm, overridden, " + fault + ", " + outOfService + ", -0.001 Wh", t.getValue());
+		assertEquals("alarm unack, in alarm, overridden, " + fault + ", " + outOfService + ", -0.001 Wh", t.getValue());
 
 		final byte[] reserved = { 0, 0, 0, 0, (byte) 0b11101110, 0 };
 		// TODO no data input validation for reserved codings

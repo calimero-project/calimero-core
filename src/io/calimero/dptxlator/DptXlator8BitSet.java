@@ -81,12 +81,12 @@ public class DptXlator8BitSet extends DPTXlator
 	// Common use domain
 
 	public enum GeneralStatus implements EnumBase<GeneralStatus> {
-		OutOfService, Fault, Overridden, InAlarm, AlarmUnAck
+		OutOfService, Fault, Overridden, InAlarm, AlarmUnack
     }
 	public static final EnumDpt<GeneralStatus> DptGeneralStatus = new EnumDpt<>("21.001", GeneralStatus.class);
 
 	public enum DeviceControl implements EnumBase<DeviceControl> {
-		UserStopped, OwnIndAddress, VerifyMode
+		UserStopped, DuplicateIndividualAddress, VerifyMode
     }
 	public static final EnumDpt<DeviceControl> DptDeviceControl = new EnumDpt<>("21.002", DeviceControl.class);
 

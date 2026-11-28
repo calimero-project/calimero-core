@@ -1,6 +1,6 @@
 /*
     Calimero 3 - A library for KNX network access
-    Copyright (c) 2017, 2023 B. Malinowsky
+    Copyright (c) 2017, 2026 B. Malinowsky
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -36,7 +36,7 @@
 
 package io.calimero.dptxlator;
 
-import static io.calimero.dptxlator.DptXlator8BitSet.GeneralStatus.AlarmUnAck;
+import static io.calimero.dptxlator.DptXlator8BitSet.GeneralStatus.AlarmUnack;
 import static io.calimero.dptxlator.DptXlator8BitSet.GeneralStatus.Fault;
 import static io.calimero.dptxlator.DptXlator8BitSet.GeneralStatus.InAlarm;
 import static io.calimero.dptxlator.DptXlator8BitSet.GeneralStatus.OutOfService;
@@ -225,8 +225,7 @@ class DptXlator8BitSetTest
 	{
 		t.setValues(strValues);
 		t.setValues(strValues);
-		t.setValues(OutOfService.name(), Fault.name(), Overridden.name(), InAlarm.name(),
-				AlarmUnAck.name());
+		t.setValues(OutOfService.name(), Fault.name(), Overridden.name(), InAlarm.name(), AlarmUnack.name());
 
 		assertEquals(1, t.getNumericValue());
 
