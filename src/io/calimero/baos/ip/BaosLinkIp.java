@@ -1,6 +1,6 @@
 /*
     Calimero 3 - A library for KNX network access
-    Copyright (c) 2021, 2025 B. Malinowsky
+    Copyright (c) 2021, 2026 B. Malinowsky
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -47,6 +47,7 @@ import io.calimero.cemi.CEMILData;
 import io.calimero.knxnetip.TcpConnection;
 import io.calimero.knxnetip.KNXConnectionClosedException;
 import io.calimero.knxnetip.KNXnetIPConnection.BlockingMode;
+import io.calimero.knxnetip.UdpEndpointAddress;
 import io.calimero.link.AbstractLink;
 import io.calimero.link.KNXLinkClosedException;
 import io.calimero.link.medium.TPSettings;
@@ -56,7 +57,7 @@ public final class BaosLinkIp extends AbstractLink<ObjectServerConnection> imple
 
 	public static BaosLink newUdpLink(final InetSocketAddress localEp, final InetSocketAddress serverCtrlEp)
 			throws KNXException, InterruptedException {
-		final var c = new ObjectServerConnection(localEp, serverCtrlEp);
+		final var c = new ObjectServerConnection(new UdpEndpointAddress(localEp), new UdpEndpointAddress(serverCtrlEp));
 		return new BaosLinkIp(c);
 	}
 

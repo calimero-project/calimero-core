@@ -99,7 +99,7 @@ public abstract class ConnectionBase implements KNXnetIPConnection
 	@Deprecated
 	protected InetSocketAddress ctrlEndpt;
 
-	volatile EndpointAddress ctrlEp;
+	final EndpointAddress ctrlEp;
 	volatile EndpointAddress dataEp;
 
 	/** Connection KNX channel identifier. */
@@ -154,14 +154,16 @@ public abstract class ConnectionBase implements KNXnetIPConnection
 	 * @param serviceAck service ack code of the protocol
 	 * @param maxSendAttempts maximum send attempts of a datagram
 	 * @param responseTimeout response timeout in seconds
+	 * @param controlEndpoint remote control endpoint
 	 */
 	protected ConnectionBase(final int serviceRequest, final int serviceAck, final int maxSendAttempts,
-		final int responseTimeout)
+		final int responseTimeout, final EndpointAddress controlEndpoint)
 	{
 		this.serviceRequest = serviceRequest;
 		this.serviceAck = serviceAck;
 		this.maxSendAttempts = maxSendAttempts;
 		this.responseTimeout = responseTimeout;
+		this.ctrlEp = controlEndpoint;
 	}
 
 	@Override
@@ -331,8 +333,6 @@ public abstract class ConnectionBase implements KNXnetIPConnection
 	}
 
 	protected EndpointAddress ctrlEp() { return ctrlEp; }
-
-	protected void ctrlEp(final EndpointAddress addr) { ctrlEp = addr; }
 
 	protected EndpointAddress dataEp() { return dataEp; }
 

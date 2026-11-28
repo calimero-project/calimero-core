@@ -121,14 +121,16 @@ public abstract class ClientConnection extends ConnectionBase
 	// logger is initialized in connect, when name of connection is available
 	protected ClientConnection(final int serviceRequest, final int serviceAck, final int maxSendAttempts,
 			final int responseTimeout, final StreamConnection connection) {
-		super(serviceRequest, serviceAck, maxSendAttempts, responseTimeout);
+		super(serviceRequest, serviceAck, maxSendAttempts, responseTimeout, connection.server());
 		stream = connection != TcpConnection.Udp;
 		this.connection = connection;
 	}
 
 	protected ClientConnection(final int serviceRequest, final int serviceAck, final int maxSendAttempts,
-			final int responseTimeout) {
-		this(serviceRequest, serviceAck, maxSendAttempts, responseTimeout, TcpConnection.Udp);
+			final int responseTimeout, final EndpointAddress serverControlEndpoint) {
+		super(serviceRequest, serviceAck, maxSendAttempts, responseTimeout, serverControlEndpoint);
+		stream = false;
+		connection = TcpConnection.Udp;
 	}
 
 	protected void connect(final StreamConnection c, final CRI cri) throws KNXException, InterruptedException {
@@ -173,7 +175,6 @@ public abstract class ClientConnection extends ConnectionBase
 		if (state != CLOSED)
 			throw new IllegalStateException("open connection");
 
-		ctrlEp = remoteCtrlEP;
 		if (ctrlEp.address() instanceof final InetSocketAddress addr) {
 			if (addr.isUnresolved())
 				throw new KNXException("server control endpoint is unresolved: " + remoteCtrlEP);

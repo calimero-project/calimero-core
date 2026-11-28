@@ -187,14 +187,12 @@ public class KNXnetIPTunnel extends ClientConnection
 		connect(connection, cri);
 	}
 
-	KNXnetIPTunnel(final TunnelingLayer knxLayer, final InetSocketAddress serverCtrlEP) throws KNXException {
-		super(KNXnetIPHeader.TUNNELING_REQ, KNXnetIPHeader.TUNNELING_ACK, 2, TUNNELING_REQ_TIMEOUT);
+	KNXnetIPTunnel(final TunnelingLayer knxLayer, final InetSocketAddress serverCtrlEP) {
+		super(KNXnetIPHeader.TUNNELING_REQ, KNXnetIPHeader.TUNNELING_ACK, 2, TUNNELING_REQ_TIMEOUT,
+				new UdpEndpointAddress(serverCtrlEP));
 		layer = Objects.requireNonNull(knxLayer, "Tunneling Layer");
 		if (knxLayer == RawLayer)
 			throw new KNXIllegalArgumentException("Raw tunnel to KNX network not supported");
-		if (serverCtrlEP.isUnresolved())
-			throw new KNXException("server control endpoint is unresolved: " + ctrlEp);
-		ctrlEp = new UdpEndpointAddress(serverCtrlEP);
 		logger = LogService.getLogger("io.calimero.knxnetip." + name());
 	}
 

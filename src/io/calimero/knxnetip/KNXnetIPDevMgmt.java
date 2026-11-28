@@ -1,6 +1,6 @@
 /*
     Calimero 3 - A library for KNX network access
-    Copyright (c) 2006, 2025 B. Malinowsky
+    Copyright (c) 2006, 2026 B. Malinowsky
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -118,8 +118,7 @@ public class KNXnetIPDevMgmt extends ClientConnection
 
 	KNXnetIPDevMgmt(final EndpointAddress serverCtrlEP) {
 		super(KNXnetIPHeader.DEVICE_CONFIGURATION_REQ, KNXnetIPHeader.DEVICE_CONFIGURATION_ACK, 4,
-				CONFIGURATION_REQ_TIMEOUT);
-		ctrlEp = serverCtrlEP;
+				CONFIGURATION_REQ_TIMEOUT, serverCtrlEP);
 		logger = LogService.getLogger("io.calimero.knxnetip." + name());
 	}
 

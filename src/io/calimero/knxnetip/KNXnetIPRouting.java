@@ -204,13 +204,19 @@ public class KNXnetIPRouting extends ConnectionBase
 	 */
 	protected KNXnetIPRouting(final InetAddress mcGroup)
 	{
-		super(KNXnetIPHeader.ROUTING_IND, 0, 1, 0);
+		super(KNXnetIPHeader.ROUTING_IND, 0, 1, 0, assignMulticast(mcGroup));
 		final var mc = mcGroup == null ? DefaultMulticast : mcGroup;
 		if (!isValidRoutingMulticast(mc))
 			throw new KNXIllegalArgumentException("non-valid KNX routing multicast " + mcGroup);
 
-		ctrlEp = new UdpEndpointAddress(new InetSocketAddress(mc, DEFAULT_PORT));
 		dataEp = ctrlEp;
+	}
+
+	private static UdpEndpointAddress assignMulticast(final InetAddress mcGroup) {
+		final var mc = mcGroup == null ? DefaultMulticast : mcGroup;
+		if (!isValidRoutingMulticast(mc))
+			throw new KNXIllegalArgumentException("non-valid KNX routing multicast", mc.getHostAddress());
+		return new UdpEndpointAddress(new InetSocketAddress(mc, DEFAULT_PORT));
 	}
 
 	/**

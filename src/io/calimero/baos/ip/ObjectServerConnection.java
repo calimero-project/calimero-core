@@ -1,6 +1,6 @@
 /*
     Calimero 3 - A library for KNX network access
-    Copyright (c) 2021, 2025 B. Malinowsky
+    Copyright (c) 2021, 2026 B. Malinowsky
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -99,16 +99,15 @@ class ObjectServerConnection extends ClientConnection {
 	private final Future<?> keepAlive;
 
 
-	ObjectServerConnection(final InetSocketAddress localEP, final InetSocketAddress serverCtrlEP)
+	ObjectServerConnection(final UdpEndpointAddress localEP, final UdpEndpointAddress serverCtrlEP)
 			throws KNXException, InterruptedException {
-		super(KNXnetIPHeader.ObjectServerRequest, KNXnetIPHeader.ObjectServerAck, 2, ReqTimeout);
+		super(KNXnetIPHeader.ObjectServerRequest, KNXnetIPHeader.ObjectServerAck, 2, ReqTimeout, serverCtrlEP);
 		keepAlive = CompletableFuture.completedFuture(Void.TYPE);
-		connect(new UdpEndpointAddress(localEP), new UdpEndpointAddress(serverCtrlEP), CRI.createRequest(ObjectServerProtocol), false);
+		connect(localEP, serverCtrlEP, CRI.createRequest(ObjectServerProtocol), false);
 	}
 
 	ObjectServerConnection(final TcpConnection c) throws KNXException {
 		super(KNXnetIPHeader.ObjectServerRequest, KNXnetIPHeader.ObjectServerAck, 1, ReqTimeout, c);
-		ctrlEp(c.server());
 		dataEp(c.server());
 		logger = LogService.getLogger("io.calimero.baos." + name());
 		try {
