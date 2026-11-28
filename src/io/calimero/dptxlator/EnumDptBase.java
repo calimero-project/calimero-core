@@ -1,6 +1,6 @@
 /*
     Calimero 3 - A library for KNX network access
-    Copyright (c) 2021, 2025 B. Malinowsky
+    Copyright (c) 2021, 2026 B. Malinowsky
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -110,6 +110,6 @@ class EnumDptBase<T extends Enum<T> & EnumDptBase.EnumBase<T>> extends DPT {
 	private static final Pattern friendlyPattern = Pattern.compile(regex);
 
 	private static String friendly(final String name) {
-		return friendlyPattern.matcher(name).replaceAll("$1 $2").toLowerCase();
+		return friendlyPattern.matcher(name).replaceAll("$1 $2");
 	}
 }

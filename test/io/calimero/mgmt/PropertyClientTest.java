@@ -1,6 +1,6 @@
 /*
     Calimero 3 - A library for KNX network access
-    Copyright (c) 2006, 2025 B. Malinowsky
+    Copyright (c) 2006, 2026 B. Malinowsky
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -287,7 +287,7 @@ class PropertyClientTest
 		final String s = rem.getProperty(deviceObject, pidDeviceControl);
 		rem.setProperty(deviceObject, pidDeviceControl, 1, "VerifyMode");
 		final String s2 = rem.getProperty(deviceObject, pidDeviceControl);
-		assertTrue(s2.startsWith("verify mode"));
+		assertTrue(s2.startsWith("Verify Mode"));
 		rem.setProperty(deviceObject, pidDeviceControl, 1, s);
 	}
 

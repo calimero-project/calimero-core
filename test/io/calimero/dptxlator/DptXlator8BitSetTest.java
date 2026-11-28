@@ -65,11 +65,11 @@ class DptXlator8BitSetTest
 {
 	private DptXlator8BitSet t;
 
-	private final String e1 = "overridden";
+	private final String e1 = "Overridden";
 	private final String e2 = "0x08";
-	private final String e3 = "out of service";
+	private final String e3 = "Out Of Service";
 	private final String[] strValues = new String[] { e1, e2, e3 };
-	private final String[] elements = new String[] { e1, "in alarm", e3 };
+	private final String[] elements = new String[] { e1, "In Alarm", e3 };
 
 	private final byte[] e1Data = { 4, };
 	private final byte[] e2Data = { 8 };
@@ -86,11 +86,11 @@ class DptXlator8BitSetTest
 	void testSet() throws KNXFormatException {
 		t = new DptXlator8BitSet(DptXlator8BitSet.DptChannelActivation);
 		t.setValue("1 0 0 0 1 1 0 1");
-		assertEquals("channel8, channel4, channel3, channel1", t.getValue());
+		assertEquals("Channel8, Channel4, Channel3, Channel1", t.getValue());
 
 		t = new DptXlator8BitSet(DptXlator8BitSet.DptChannelActivation);
-		t.setValue("channel1");
-		assertEquals("channel1", t.getValue());
+		t.setValue("Channel1");
+		assertEquals("Channel1", t.getValue());
 	}
 
 	@Test
@@ -108,7 +108,7 @@ class DptXlator8BitSetTest
 	{
 		t.setValue("1 1 0 1");
 		assertEquals(13, t.getNumericValue());
-		assertEquals("in alarm, overridden, out of service", t.getValue());
+		assertEquals("In Alarm, Overridden, Out Of Service", t.getValue());
 	}
 
 	@Test

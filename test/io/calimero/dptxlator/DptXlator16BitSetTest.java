@@ -1,6 +1,6 @@
 /*
     Calimero 3 - A library for KNX network access
-    Copyright (c) 2018, 2023 B. Malinowsky
+    Copyright (c) 2018, 2026 B. Malinowsky
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -63,9 +63,9 @@ class DptXlator16BitSetTest {
 
 	private final String e1 = "LimitFlowTemperature";
 	private final String e2 = "0x08";
-	private final String e3 = "fault";
+	private final String e3 = "Fault";
 	private final String[] strValues = new String[] { e1, e2, e3 };
-	private final String[] elements = new String[] { "limit flow temperature", "limit return temperature", e3 };
+	private final String[] elements = new String[] { "Limit Flow Temperature", "Limit Return Temperature", e3 };
 
 	private final byte[] e1Data = { 0, 4, };
 	private final byte[] e2Data = { 0, 8 };
@@ -81,7 +81,7 @@ class DptXlator16BitSetTest {
 	void testSet() throws KNXFormatException {
 		t = new DptXlator16BitSet(DptXlator16BitSet.DptChannelActivation16);
 		t.setValue("1 1 0 0 0 0 1 0 0 0 0 0 1 1 0 1");
-		assertEquals("channel16, channel15, channel10, channel4, channel3, channel1", t.getValue());
+		assertEquals("Channel16, Channel15, Channel10, Channel4, Channel3, Channel1", t.getValue());
 
 		final DptXlator16BitSet t2 = new DptXlator16BitSet(DptXlator16BitSet.DptChannelActivation16);
 		t2.setValues(t.getValue());
@@ -94,10 +94,10 @@ class DptXlator16BitSetTest {
 		assertEquals("", t.getValue());
 
 		t.setValues("SolarEnergyOnly, Fault");
-		assertEquals("solar energy only, fault", t.getValue());
+		assertEquals("Solar Energy Only, Fault", t.getValue());
 
 		t.setValue(TemperatureOptimizationShift.toString());
-		assertEquals("temperature optimization shift", t.getValue());
+		assertEquals("Temperature Optimization Shift", t.getValue());
 	}
 
 	@Test
@@ -113,14 +113,14 @@ class DptXlator16BitSetTest {
 	void setMultipleElements() throws KNXFormatException {
 		t.setValue("1 1 0 1");
 		assertEquals(13, t.getNumericValue());
-		assertEquals("limit return temperature, limit flow temperature, fault", t.getValue());
+		assertEquals("Limit Return Temperature, Limit Flow Temperature, Fault", t.getValue());
 	}
 
 	@Test
 	void getValue() throws KNXFormatException {
 		assertEquals("Cooling Mode", t.getValue());
 		t.setValue(1);
-		assertEquals(Fault.name().toLowerCase(), t.getValue());
+		assertEquals(Fault.name(), t.getValue());
 
 		final DptXlator16BitSet x = new DptXlator16BitSet(DptXlator16BitSet.DptRhccStatus);
 		final int v = (int) x.getNumericValue();
