@@ -379,8 +379,6 @@ public class KNXnetIPRouting extends ConnectionBase
 	protected void init(final NetworkInterface netIf, final boolean useMulticastLoopback,
 		final boolean startReceiver) throws KNXException
 	{
-		ctrlEndpt = (InetSocketAddress) ctrlEp.address();
-
 		final var multicast = ((InetSocketAddress) ctrlEp.address()).getAddress();
 		try {
 			dc = newChannel();

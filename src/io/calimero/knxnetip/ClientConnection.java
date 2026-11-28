@@ -181,7 +181,6 @@ public abstract class ClientConnection extends ConnectionBase
 			if (addr.getAddress().isMulticastAddress())
 				throw new KNXIllegalArgumentException("server control endpoint cannot be a multicast address ("
 						+ addr.getAddress().getHostAddress() + ")");
-			ctrlEndpt = addr;
 		}
 
 		useNat = useNAT;

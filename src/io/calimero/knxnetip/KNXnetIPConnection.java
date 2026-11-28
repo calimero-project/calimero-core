@@ -36,8 +36,6 @@
 
 package io.calimero.knxnetip;
 
-import java.net.InetSocketAddress;
-
 import io.calimero.Connection;
 import io.calimero.KNXListener;
 import io.calimero.KNXTimeoutException;
@@ -178,19 +176,6 @@ public interface KNXnetIPConnection extends Connection<CEMI>
 	 */
 	void send(CEMI frame, BlockingMode mode)
 		throws KNXTimeoutException, KNXConnectionClosedException, InterruptedException;
-
-	/**
-	 * Returns the address (endpoint) this connection endpoint is communicating to.
-	 * <p>
-	 * The address returned is equal to the one used to establish the communication (e.g.,
-	 * the control endpoint address), although internally, different addresses might be
-	 * used.<br>
-	 * If no communication is established, the unspecified (wildcard) address with port
-	 * number 0 is returned.
-	 *
-	 * @return IP address/host and port as {@link InetSocketAddress}
-	 */
-	InetSocketAddress getRemoteAddress();
 
 	/**
 	 * Returns the remote address this connection endpoint is communicating to.

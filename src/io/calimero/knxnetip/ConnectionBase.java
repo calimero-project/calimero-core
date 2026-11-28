@@ -95,10 +95,6 @@ public abstract class ConnectionBase implements KNXnetIPConnection
 	/** Local data endpoint socket, only assigned and valid if UDP is used. */
 	protected DatagramSocket socket;
 
-	/** Remote control endpoint. */
-	@Deprecated
-	protected InetSocketAddress ctrlEndpt;
-
 	final EndpointAddress ctrlEp;
 	volatile EndpointAddress dataEp;
 
@@ -296,15 +292,6 @@ public abstract class ConnectionBase implements KNXnetIPConnection
 			socket.send(p);
 		else
 			ctrlSocket.send(p);
-	}
-
-	@Override
-	@Deprecated(forRemoval = true)
-	public final InetSocketAddress getRemoteAddress()
-	{
-		if (state == CLOSED)
-			return new InetSocketAddress(0);
-		return ctrlEndpt;
 	}
 
 	public EndpointAddress remoteAddress() { return ctrlEp; }
