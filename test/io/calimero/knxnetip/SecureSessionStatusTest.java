@@ -61,6 +61,7 @@ import java.util.concurrent.TimeUnit;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
@@ -68,9 +69,11 @@ import io.calimero.CloseEvent;
 import io.calimero.FrameEvent;
 import io.calimero.IndividualAddress;
 import io.calimero.KNXListener;
+import io.calimero.KNXTimeoutException;
 import io.calimero.SerialNumber;
 import io.calimero.knxnetip.KNXnetIPTunnel.TunnelingLayer;
 import io.calimero.knxnetip.servicetype.ConnectResponse;
+import io.calimero.knxnetip.servicetype.DisconnectResponse;
 import io.calimero.knxnetip.servicetype.KNXnetIPHeader;
 import io.calimero.knxnetip.servicetype.PacketHelper;
 import io.calimero.knxnetip.util.HPAI;
@@ -78,14 +81,16 @@ import io.calimero.knxnetip.util.TunnelCRD;
 import io.calimero.link.medium.KNXMediumSettings;
 
 /**
- * A session status sent by the server after authentication ends the secure session and its tunnels. The server
- * here is a stand-in that does the session setup and the tunnel connect, no device authentication.
+ * A session status sent by the server after authentication ends the secure session and its tunnels, and a session
+ * that was closed can be set up again on the same connection. The server here is a stand-in that does the session
+ * setup and the tunnel connect, no device authentication.
  */
 class SecureSessionStatusTest {
 	private static final int SecureWrapper = 0x0950;
 	private static final int SecureSessionResponse = 0x0952;
 	private static final int SecureSessionStatus = 0x0954;
 	private static final int sessionId = 1;
+	private static final int secondSessionId = 2;
 
 	private ServerSocket serverSocket;
 	private TcpConnection conn;
@@ -143,36 +148,46 @@ class SecureSessionStatusTest {
 		assertFalse(conn.sessions.containsKey(sessionId));
 	}
 
+	@Test
+	void closedSessionSetsUpAgain() throws Exception {
+		final var served = CompletableFuture.runAsync(this::serveTwoSessions);
+
+		final byte[] userKey = SecureConnection.hashUserPassword("user".toCharArray());
+		final var session = conn.newSecureSession(1, userKey, new byte[16]);
+		SecureConnection.newTunneling(TunnelingLayer.LinkLayer, session, KNXMediumSettings.BackboneRouter).close();
+		session.close();
+
+		final KNXnetIPTunnel again;
+		try {
+			again = SecureConnection.newTunneling(TunnelingLayer.LinkLayer, session, KNXMediumSettings.BackboneRouter);
+		}
+		catch (final KNXTimeoutException e) {
+			// the server's own complaint says more than the timeout
+			if (served.isCompletedExceptionally())
+				served.join();
+			throw e;
+		}
+		try (again) {
+			assertEquals(KNXnetIPConnection.OK, again.getState());
+			assertEquals(secondSessionId, session.id());
+			assertTrue(conn.isConnected());
+		}
+		served.get(5, TimeUnit.SECONDS);
+	}
+
 	// returns the service types the client sent in the session after the server's status
 	private List<Integer> serve() {
 		try (Socket s = serverSocket.accept()) {
 			final InputStream in = s.getInputStream();
 			final OutputStream out = s.getOutputStream();
 
-			final byte[] request = readFrame(in);
-			final byte[] clientPublicKey = Arrays.copyOfRange(request, 6 + 8, 6 + 8 + 32);
-			final KeyPair keyPair = SecureConnection.generateKeyPair();
-			final byte[] serverPublicKey = littleEndian(((XECPublicKey) keyPair.getPublic()).getU());
-			final Key key = SecureConnection.createSecretKey(
-					SecureConnection.sessionKey(SecureConnection.keyAgreement(keyPair.getPrivate(), clientPublicKey)));
-
-			final var response = ByteBuffer.allocate(0x38);
-			response.put(new KNXnetIPHeader(SecureSessionResponse, 2 + 32 + 16).toByteArray());
-			response.putShort((short) sessionId);
-			response.put(serverPublicKey);
-			out.write(response.array());
-
-			readFrame(in); // session authenticate
-			long seq = 0;
-			out.write(wrap(statusPacket(0), seq++, key));
-
+			final Key key = serveSessionSetup(in, out, sessionId);
+			long seq = 1;
 			readFrame(in); // connect request
-			final var connectResponse = new ConnectResponse(7, 0, HPAI.Tcp,
-					new TunnelCRD(new IndividualAddress(1, 1, 5)));
-			out.write(wrap(PacketHelper.toPacket(connectResponse), seq++, key));
+			out.write(wrap(sessionId, connectResponse(7), seq++, key));
 
 			sendStatus.await(5, TimeUnit.SECONDS);
-			out.write(wrap(statusPacket(status), seq, key));
+			out.write(wrap(sessionId, statusPacket(status), seq, key));
 
 			// hanging up before the client has acted on the status would end the session as well
 			closeSeen.await(5, TimeUnit.SECONDS);
@@ -197,6 +212,59 @@ class SecureSessionStatusTest {
 		}
 	}
 
+	// the second session runs on the same socket as the first one, with its own id, key and sequences
+	private void serveTwoSessions() {
+		try (Socket s = serverSocket.accept()) {
+			final InputStream in = s.getInputStream();
+			final OutputStream out = s.getOutputStream();
+
+			serveTunnel(in, out, sessionId, 7, serveSessionSetup(in, out, sessionId));
+			readFrame(in); // session status close
+			serveTunnel(in, out, secondSessionId, 8, serveSessionSetup(in, out, secondSessionId));
+		}
+		catch (final Exception e) {
+			throw new IllegalStateException(e);
+		}
+	}
+
+	// connect and disconnect of one tunnel, after the session status with sequence 0
+	private static void serveTunnel(final InputStream in, final OutputStream out, final int id, final int channelId,
+			final Key key) throws IOException {
+		readFrame(in); // connect request
+		out.write(wrap(id, connectResponse(channelId), 1, key));
+		readFrame(in); // disconnect request
+		out.write(wrap(id, PacketHelper.toPacket(new DisconnectResponse(channelId, 0)), 2, key));
+	}
+
+	// returns the session key; the session status confirming the authentication is sent with sequence 0
+	private static Key serveSessionSetup(final InputStream in, final OutputStream out, final int id)
+			throws Exception {
+		final byte[] request = readFrame(in);
+		final byte[] clientPublicKey = Arrays.copyOfRange(request, 6 + 8, 6 + 8 + 32);
+		final KeyPair keyPair = SecureConnection.generateKeyPair();
+		final byte[] serverPublicKey = littleEndian(((XECPublicKey) keyPair.getPublic()).getU());
+		final Key key = SecureConnection.createSecretKey(
+				SecureConnection.sessionKey(SecureConnection.keyAgreement(keyPair.getPrivate(), clientPublicKey)));
+
+		final var response = ByteBuffer.allocate(0x38);
+		response.put(new KNXnetIPHeader(SecureSessionResponse, 2 + 32 + 16).toByteArray());
+		response.putShort((short) id);
+		response.put(serverPublicKey);
+		out.write(response.array());
+
+		final byte[] auth = readFrame(in);
+		final var h = new KNXnetIPHeader(auth, 0);
+		final long seq = (long) SecureConnection.unwrap(h, auth, h.getStructLength(), key)[1];
+		assertEquals(0, seq, "sequence of the client's first frame in session " + id);
+		out.write(wrap(id, statusPacket(0), 0, key));
+		return key;
+	}
+
+	private static byte[] connectResponse(final int channelId) {
+		return PacketHelper.toPacket(
+				new ConnectResponse(channelId, 0, HPAI.Tcp, new TunnelCRD(new IndividualAddress(1, 1, 5))));
+	}
+
 	private static byte[] statusPacket(final int status) {
 		final var packet = ByteBuffer.allocate(8);
 		packet.put(new KNXnetIPHeader(SecureSessionStatus, 2).toByteArray());
@@ -204,8 +272,8 @@ class SecureSessionStatusTest {
 		return packet.array();
 	}
 
-	private static byte[] wrap(final byte[] packet, final long seq, final Key key) {
-		return SecureConnection.newSecurePacket(sessionId, seq, SerialNumber.of(0), 0, packet, key);
+	private static byte[] wrap(final int id, final byte[] packet, final long seq, final Key key) {
+		return SecureConnection.newSecurePacket(id, seq, SerialNumber.of(0), 0, packet, key);
 	}
 
 	private static byte[] littleEndian(final BigInteger u) {

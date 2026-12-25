@@ -289,6 +289,8 @@ public sealed abstract class StreamConnection implements Closeable
 					return;
 				sessionState = SessionState.Idle;
 				sessionStatus = Setup;
+				sendSeq.set(0);
+				rcvSeq.set(0);
 				conn.inSessionRequestStage = this;
 
 				logger.log(DEBUG, "setup secure session with {0}", socketName);
