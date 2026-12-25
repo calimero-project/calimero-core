@@ -218,11 +218,18 @@ public sealed abstract class StreamConnection implements Closeable
 
 			sessionState = SessionState.Idle;
 			keepAliveFuture.cancel(false);
-			securedConnections.values().forEach(c -> c.close(initiator, reason, DEBUG, null));
+			final boolean serverEnded = initiator == CloseEvent.SERVER_REQUEST;
+			securedConnections.values().forEach(c -> {
+				// a disconnect request would go through the ended session and wait for a response that does not come
+				if (serverEnded)
+					c.cleanup(initiator, reason, DEBUG, null);
+				else
+					c.close(initiator, reason, DEBUG, null);
+			});
 			securedConnections.clear();
 			conn.sessions.remove(sessionId);
 
-			if (conn.streamClosed())
+			if (conn.streamClosed() || serverEnded)
 				return;
 			try {
 				conn.send(newStatusInfo(sessionId, nextSendSeq(), Close));
@@ -282,6 +289,8 @@ public sealed abstract class StreamConnection implements Closeable
 					return;
 				sessionState = SessionState.Idle;
 				sessionStatus = Setup;
+				sendSeq.set(0);
+				rcvSeq.set(0);
 				conn.inSessionRequestStage = this;
 
 				logger.log(DEBUG, "setup secure session with {0}", socketName);
@@ -397,9 +406,13 @@ public sealed abstract class StreamConnection implements Closeable
 							notifyAll();
 						}
 					}
+					else if (sessionStatus == Close) {
+						logger.log(INFO, "server closed {0}", this);
+						close(CloseEvent.SERVER_REQUEST, "server closed secure session");
+					}
 					else if (sessionStatus == Timeout || sessionStatus == Unauthenticated) {
 						logger.log(ERROR, "{0} {1}", SecureConnection.statusMsg(sessionStatus), this);
-						close();
+						close(CloseEvent.SERVER_REQUEST, "secure session " + SecureConnection.statusMsg(sessionStatus));
 					}
 				}
 				else
