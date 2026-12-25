@@ -62,7 +62,7 @@ import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.ValueSource;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import io.calimero.CloseEvent;
 import io.calimero.FrameEvent;
@@ -90,6 +90,7 @@ class SecureSessionStatusTest {
 	private ServerSocket serverSocket;
 	private TcpConnection conn;
 	private final CountDownLatch sendStatus = new CountDownLatch(1);
+	private final CountDownLatch closeSeen = new CountDownLatch(1);
 	private volatile int status;
 
 	@BeforeEach
@@ -107,8 +108,8 @@ class SecureSessionStatusTest {
 	}
 
 	@ParameterizedTest
-	@ValueSource(ints = { 5 /* close */, 3 /* timeout */, 2 /* unauthorized */ })
-	void statusFromServerClosesSessionAndTunnel(final int statusFromServer) throws Exception {
+	@CsvSource({ "5, server closed secure session", "3, secure session timeout", "2, secure session unauthorized" })
+	void statusFromServerClosesSessionAndTunnel(final int statusFromServer, final String reason) throws Exception {
 		status = statusFromServer;
 		final var afterStatus = CompletableFuture.supplyAsync(this::serve);
 
@@ -130,7 +131,11 @@ class SecureSessionStatusTest {
 
 			final var event = closed.get(5, TimeUnit.SECONDS);
 			assertEquals(CloseEvent.SERVER_REQUEST, event.getInitiator());
+			assertEquals(reason, event.getReason());
 			assertEquals(KNXnetIPConnection.CLOSED, tunnel.getState());
+			// the stream is still up, so it was the status that ended the session
+			assertTrue(conn.isConnected());
+			closeSeen.countDown();
 		}
 		// neither a disconnect request nor a session status goes into the ended session
 		assertEquals(List.of(), afterStatus.get(5, TimeUnit.SECONDS));
@@ -169,6 +174,8 @@ class SecureSessionStatusTest {
 			sendStatus.await(5, TimeUnit.SECONDS);
 			out.write(wrap(statusPacket(status), seq, key));
 
+			// hanging up before the client has acted on the status would end the session as well
+			closeSeen.await(5, TimeUnit.SECONDS);
 			final List<Integer> sent = new ArrayList<>();
 			s.setSoTimeout(500);
 			try {
